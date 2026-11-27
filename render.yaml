@@ -1,0 +1,38 @@
+# Render Blueprint for the MediRush API (https://render.com/docs/blueprint-spec)
+# In Render: New → Blueprint → select this repository. You'll be prompted for the
+# values marked `sync: false`.
+services:
+  - type: web
+    name: medirush-api
+    runtime: node
+    rootDir: backend
+    plan: free # use a paid instance in production so background jobs never sleep
+    region: singapore # closest Render region to India
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/v1/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: MONGODB_URI
+        sync: false # MongoDB Atlas connection string
+      - key: JWT_SECRET
+        generateValue: true # Render generates a strong random secret
+      - key: JWT_EXPIRES_IN
+        value: 1d
+      - key: BCRYPT_ROUNDS
+        value: "11"
+      - key: CORS_ORIGINS
+        sync: false # e.g. https://medirush.vercel.app,https://medirush-pharmacy.vercel.app,https://medirush-rider.vercel.app
+      # Business rules (defaults shown; change here without code changes)
+      - key: DELIVERY_FEE
+        value: "25"
+      - key: FREE_DELIVERY_ABOVE
+        value: "499"
+      - key: PHARMACY_OFFER_TTL_MIN
+        value: "7"
+      - key: RIDER_EARNING_PER_DELIVERY
+        value: "25"
