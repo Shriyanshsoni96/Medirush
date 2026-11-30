@@ -1,5 +1,5 @@
 /**
- * Development seed. WIPES all MediRush collections and loads realistic Pune data.
+ * Development seed. WIPES all MediRush collections and loads realistic Indore data.
  *
  *   npm run seed                 (uses MONGODB_URI from .env)
  *   SEED_PASSWORD=... npm run seed   (optional fixed password for all seed accounts)

@@ -73,7 +73,7 @@ describe('categories & search', () => {
   });
 
   test('internal fields are never exposed', async () => {
-    const res = await get('/medicines?limit=50&pincode=411038');
+    const res = await get('/medicines?limit=50&pincode=452010');
     const body = JSON.stringify(res.body);
     assert.equal(body.includes('orderCount'), false);
     assert.equal(body.includes('pharmacyPrice'), false);
@@ -93,27 +93,27 @@ describe('availability by pincode', () => {
     assert.equal(res.body.data.availability, null);
   });
 
-  test('Kothrud (411038): in stock, capped at the per-item limit', async () => {
-    const res = await get('/medicines/dolo-650-tablet?pincode=411038');
+  test('Vijay Nagar (452010): in stock, capped at the per-item limit', async () => {
+    const res = await get('/medicines/dolo-650-tablet?pincode=452010');
     assert.deepEqual(res.body.data.availability, { inStock: true, maxQuantity: 10 });
   });
 
-  test('Camp (411001): only Deccan is online there and it lacks Volini', async () => {
-    const volini = await get('/medicines/volini-pain-relief-spray?pincode=411001');
+  test('Malharganj (452003): only Rajwada is online there and it lacks Volini', async () => {
+    const volini = await get('/medicines/volini-pain-relief-spray?pincode=452003');
     assert.equal(volini.body.data.availability.inStock, false);
-    const volini2 = await get('/medicines/volini-pain-relief-spray?pincode=411038');
+    const volini2 = await get('/medicines/volini-pain-relief-spray?pincode=452010');
     assert.equal(volini2.body.data.availability.inStock, true);
   });
 
-  test('Baner (411045): only a PENDING pharmacy → nothing in stock', async () => {
-    const res = await get('/medicines?pincode=411045&inStock=true');
+  test('Nipania (452016): only a PENDING pharmacy → nothing in stock', async () => {
+    const res = await get('/medicines?pincode=452016&inStock=true');
     assert.equal(res.body.data.total, 0);
-    const one = await get('/medicines/dolo-650-tablet?pincode=411045');
+    const one = await get('/medicines/dolo-650-tablet?pincode=452016');
     assert.equal(one.body.data.availability.inStock, false);
   });
 
-  test('inStock filter at Camp hides the items Deccan lacks', async () => {
-    const res = await get('/medicines?pincode=411001&inStock=true&limit=50');
+  test('inStock filter at Malharganj hides the items Rajwada lacks', async () => {
+    const res = await get('/medicines?pincode=452003&inStock=true&limit=50');
     assert.ok(res.body.data.total > 40 && res.body.data.total < 60);
     assert.ok(res.body.data.items.every((m) => m.availability.inStock));
   });
@@ -136,7 +136,7 @@ describe('popular, templates, pharmacies', () => {
   });
 
   test('template detail includes items with availability', async () => {
-    const res = await get('/templates/daily-healthcare-essentials?pincode=411038');
+    const res = await get('/templates/daily-healthcare-essentials?pincode=452010');
     assert.equal(res.status, 200);
     const ors = res.body.data.items.find((i) => i.medicine.slug === 'electral-ors-powder');
     assert.equal(ors.quantity, 3);
@@ -149,14 +149,14 @@ describe('popular, templates, pharmacies', () => {
   });
 
   test('featured pharmacies: approved only, online first, no private data', async () => {
-    const res = await get('/pharmacies/featured?pincode=411001');
+    const res = await get('/pharmacies/featured?pincode=452003');
     const names = res.body.data.map((p) => p.name);
-    assert.deepEqual(names, ['Deccan Wellness Pharmacy', 'Camp Lifeline Pharmacy']);
+    assert.deepEqual(names, ['Rajwada Wellness Pharmacy', 'Malharganj Lifeline Pharmacy']);
     const body = JSON.stringify(res.body);
     assert.equal(body.includes('licenseNumber'), false);
     assert.equal(body.includes('gstin'), false);
 
     const all = await get('/pharmacies/featured');
-    assert.equal(all.body.data.some((p) => p.name === 'Baner Health Point'), false, 'pending pharmacy hidden');
+    assert.equal(all.body.data.some((p) => p.name === 'Nipania Health Point'), false, 'pending pharmacy hidden');
   });
 });

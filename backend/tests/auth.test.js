@@ -122,7 +122,7 @@ describe('pharmacy & rider registration', () => {
     assert.equal(res.status, 201);
     assert.equal(res.body.data.pharmacy.accountStatus, 'PENDING');
     assert.equal(res.body.data.pharmacy.isOnline, false);
-    assert.deepEqual(res.body.data.pharmacy.servicePincodes, ['411038']);
+    assert.deepEqual(res.body.data.pharmacy.servicePincodes, ['452010']);
   });
 
   test('duplicate license number is rejected and no orphan user is left behind', async () => {

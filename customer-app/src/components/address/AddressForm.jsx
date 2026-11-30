@@ -18,8 +18,8 @@ const empty = (user) => ({
   line1: '',
   line2: '',
   landmark: '',
-  city: 'Pune',
-  state: 'Maharashtra',
+  city: 'Indore',
+  state: 'Madhya Pradesh',
   pincode: '',
   isDefault: false,
 });

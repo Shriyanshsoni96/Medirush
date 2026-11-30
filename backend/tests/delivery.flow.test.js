@@ -8,8 +8,8 @@ import { setupOrderWorld } from './orderFixture.js';
  * reorder and admin interventions — end to end through the HTTP API.
  */
 let w;
-let rahul; // approved + online rider (serves 411038/411004/411001)
-let imran; // approved rider, made online + extended to 411038 for race tests
+let rahul; // approved + online rider (serves 452010/452001/452003)
+let imran; // approved rider, made online + extended to 452010 for race tests
 let admin;
 const seen = []; // every rider-facing response body, to prove the code never leaks
 
@@ -19,7 +19,7 @@ before(async () => {
   const r = await w.M.Rider.find().populate('user', 'email').lean();
   rahul.id = String(r.find((x) => x.user.email === 'rahul.shinde@example.com')._id);
   const imranDoc = r.find((x) => x.user.email === 'imran.shaikh@example.com');
-  await w.M.Rider.updateOne({ _id: imranDoc._id }, { isOnline: true, $addToSet: { servicePincodes: '411038' } });
+  await w.M.Rider.updateOne({ _id: imranDoc._id }, { isOnline: true, $addToSet: { servicePincodes: '452010' } });
   imran = { h: bearer((await w.login('rider', 'imran.shaikh@example.com')).token), id: String(imranDoc._id) };
   admin = bearer((await w.login('admin', 'admin@example.com')).token);
 });
@@ -330,7 +330,7 @@ describe('admin interventions', () => {
 
 describe('pharmacy inventory & stats', () => {
   test('list, filter, add, adjust, isolation', async () => {
-    const h = w.deccan.h;
+    const h = w.rajwada.h;
     const list = (await w.request().get(w.api('/pharmacy/inventory?limit=5')).set(h)).body.data;
     assert.equal(list.items.length, 5);
     assert.ok(list.summary.total > 40);
@@ -339,10 +339,10 @@ describe('pharmacy inventory & stats', () => {
     const low = (await w.request().get(w.api('/pharmacy/inventory?filter=low&limit=50')).set(h)).body.data;
     assert.ok(low.items.every((i) => i.stock <= i.lowStockThreshold));
 
-    // Deccan lacks Saridon? Use catalog search to find something not yet stocked.
+    // Rajwada lacks Saridon? Use catalog search to find something not yet stocked.
     const cat = (await w.request().get(w.api('/pharmacy/catalog?limit=50')).set(h)).body.data;
     const missing = cat.items.find((m) => !m.inInventory && m.isActive);
-    assert.ok(missing, 'Deccan has gaps in its range');
+    assert.ok(missing, 'Rajwada has gaps in its range');
 
     const add = await w.request().post(w.api('/pharmacy/inventory')).set(h).send({ medicineId: missing.id, stock: 12, pharmacyPrice: 10 });
     assert.equal(add.status, 201);

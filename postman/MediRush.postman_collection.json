@@ -137,7 +137,7 @@
               "type": "noauth"
             },
             "url": {
-              "raw": "{{baseUrl}}/medicines?search=dolo&pincode=411038",
+              "raw": "{{baseUrl}}/medicines?search=dolo&pincode=452010",
               "host": [
                 "{{baseUrl}}"
               ],
@@ -151,7 +151,7 @@
                 },
                 {
                   "key": "pincode",
-                  "value": "411038"
+                  "value": "452010"
                 }
               ]
             }
@@ -166,7 +166,7 @@
               "type": "noauth"
             },
             "url": {
-              "raw": "{{baseUrl}}/medicines/dolo-650-tablet?pincode=411038",
+              "raw": "{{baseUrl}}/medicines/dolo-650-tablet?pincode=452010",
               "host": [
                 "{{baseUrl}}"
               ],
@@ -177,7 +177,7 @@
               "query": [
                 {
                   "key": "pincode",
-                  "value": "411038"
+                  "value": "452010"
                 }
               ]
             }
@@ -192,7 +192,7 @@
               "type": "noauth"
             },
             "url": {
-              "raw": "{{baseUrl}}/medicines/popular?pincode=411038",
+              "raw": "{{baseUrl}}/medicines/popular?pincode=452010",
               "host": [
                 "{{baseUrl}}"
               ],
@@ -203,7 +203,7 @@
               "query": [
                 {
                   "key": "pincode",
-                  "value": "411038"
+                  "value": "452010"
                 }
               ]
             }
@@ -237,7 +237,7 @@
               "type": "noauth"
             },
             "url": {
-              "raw": "{{baseUrl}}/pharmacies/featured?pincode=411038",
+              "raw": "{{baseUrl}}/pharmacies/featured?pincode=452010",
               "host": [
                 "{{baseUrl}}"
               ],
@@ -248,7 +248,7 @@
               "query": [
                 {
                   "key": "pincode",
-                  "value": "411038"
+                  "value": "452010"
                 }
               ]
             }
@@ -330,7 +330,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"sanjeevani.kothrud@example.com\",\n  \"password\": \"{{password}}\"\n}"
+              "raw": "{\n  \"email\": \"sanjeevani.vijaynagar@example.com\",\n  \"password\": \"{{password}}\"\n}"
             },
             "url": {
               "raw": "{{baseUrl}}/auth/pharmacy/login",
@@ -553,7 +553,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"label\": \"Home\",\n  \"fullName\": \"Aarav Mehta\",\n  \"phone\": \"9811100001\",\n  \"line1\": \"Flat 1, Test Building\",\n  \"city\": \"Pune\",\n  \"state\": \"Maharashtra\",\n  \"pincode\": \"411038\"\n}"
+              "raw": "{\n  \"label\": \"Home\",\n  \"fullName\": \"Aarav Mehta\",\n  \"phone\": \"9811100001\",\n  \"line1\": \"Flat 1, Test Building\",\n  \"city\": \"Indore\",\n  \"state\": \"Madhya Pradesh\",\n  \"pincode\": \"452010\"\n}"
             },
             "url": {
               "raw": "{{baseUrl}}/addresses",
@@ -903,7 +903,7 @@
               ]
             },
             "url": {
-              "raw": "{{baseUrl}}/customers/me/frequent?pincode=411038",
+              "raw": "{{baseUrl}}/customers/me/frequent?pincode=452010",
               "host": [
                 "{{baseUrl}}"
               ],
@@ -915,7 +915,7 @@
               "query": [
                 {
                   "key": "pincode",
-                  "value": "411038"
+                  "value": "452010"
                 }
               ]
             }

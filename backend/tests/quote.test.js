@@ -47,7 +47,7 @@ describe('bill calculation', () => {
     assert.equal(q.pricing.grandTotal, 236);
     assert.equal(q.pricing.totalSavings, 22);
     assert.equal(q.pricing.taxNote, 'GST included');
-    assert.equal(q.deliveryAddress.pincode, '411038');
+    assert.equal(q.deliveryAddress.pincode, '452010');
     assert.equal(q.items[0].availableQuantity, 10);
   });
 
@@ -86,7 +86,7 @@ describe('bill calculation', () => {
   });
 
   test('pincode-only quote works before an address is chosen', async () => {
-    const res = await quote('aarav', { pincode: '411038', items: [item('dolo-650-tablet')] });
+    const res = await quote('aarav', { pincode: '452010', items: [item('dolo-650-tablet')] });
     assert.equal(res.body.data.fulfillable, true);
     assert.equal(res.body.data.deliveryAddress, null);
   });
@@ -94,7 +94,7 @@ describe('bill calculation', () => {
 
 describe('checkout blocking (no partial orders)', () => {
   test('item nobody nearby stocks → OUT_OF_STOCK', async () => {
-    // Camp (411001): only Deccan is online, and Deccan lacks Volini.
+    // Malharganj (452003): only Rajwada is online, and Rajwada lacks Volini.
     const res = await quote('rohan', { addressId: home('rohan'), items: [item('dolo-650-tablet'), item('volini-pain-relief-spray')] });
     const q = res.body.data;
     assert.equal(q.fulfillable, false);
@@ -106,7 +106,7 @@ describe('checkout blocking (no partial orders)', () => {
   });
 
   test('more than any one pharmacy holds → INSUFFICIENT_QUANTITY with the real maximum', async () => {
-    // Aundh (411007): only Aundh Care, which has deliberately low stock (1–6).
+    // Rajendra Nagar (452014): only Rajendra Nagar Care, which has deliberately low stock (1–6).
     const res = await quote('priya', { addressId: home('priya'), items: [item('dolo-650-tablet', 10)] });
     const issue = res.body.data.issues[0];
     assert.equal(issue.code, 'INSUFFICIENT_QUANTITY');
@@ -115,14 +115,14 @@ describe('checkout blocking (no partial orders)', () => {
   });
 
   test('items exist nearby but never at the same pharmacy → NOT_AVAILABLE_TOGETHER with removal hints', async () => {
-    // Deccan (411004): Sanjeevani taken offline so only Deccan + Aundh Care remain.
-    const office = addr.aarav.find((a) => a.pincode === '411004').id;
+    // Rajwada (452001): Sanjeevani taken offline so only Rajwada + Rajendra Nagar Care remain.
+    const office = addr.aarav.find((a) => a.pincode === '452001').id;
     const sanjeevani = await M.Pharmacy.findOne({ name: /Sanjeevani/ });
-    const deccan = await M.Pharmacy.findOne({ name: /Deccan/ });
-    const aundh = await M.Pharmacy.findOne({ name: /Aundh/ });
-    // Preconditions from seed: Deccan lacks Volini, Aundh lacks Crocin.
-    assert.equal(await M.Inventory.exists({ pharmacy: deccan._id, medicine: med['volini-pain-relief-spray'] }), null);
-    assert.equal(await M.Inventory.exists({ pharmacy: aundh._id, medicine: med['crocin-advance-500-tablet'] }), null);
+    const rajwada = await M.Pharmacy.findOne({ name: /Rajwada/ });
+    const rajendraNagar = await M.Pharmacy.findOne({ name: /Rajendra Nagar/ });
+    // Preconditions from seed: Rajwada lacks Volini, Rajendra Nagar lacks Crocin.
+    assert.equal(await M.Inventory.exists({ pharmacy: rajwada._id, medicine: med['volini-pain-relief-spray'] }), null);
+    assert.equal(await M.Inventory.exists({ pharmacy: rajendraNagar._id, medicine: med['crocin-advance-500-tablet'] }), null);
 
     await M.Pharmacy.updateOne({ _id: sanjeevani._id }, { isOnline: false });
     try {
@@ -142,13 +142,13 @@ describe('checkout blocking (no partial orders)', () => {
   });
 
   test('serviceable area with every pharmacy offline → NO_PHARMACY_ONLINE', async () => {
-    await M.Pharmacy.updateOne({ name: /Deccan/ }, { isOnline: false });
+    await M.Pharmacy.updateOne({ name: /Rajwada/ }, { isOnline: false });
     try {
       const res = await quote('rohan', { addressId: home('rohan'), items: [item('dolo-650-tablet')] });
       assert.equal(res.body.data.fulfillable, false);
       assert.equal(res.body.data.issues[0].code, 'NO_PHARMACY_ONLINE');
     } finally {
-      await M.Pharmacy.updateOne({ name: /Deccan/ }, { isOnline: true });
+      await M.Pharmacy.updateOne({ name: /Rajwada/ }, { isOnline: true });
     }
   });
 
@@ -191,11 +191,11 @@ describe('quote validation & authorization', () => {
   });
 
   test('only customers can request quotes', async () => {
-    const ph = await request().post('/api/v1/auth/pharmacy/login').send({ email: 'sanjeevani.kothrud@example.com', password: pw });
+    const ph = await request().post('/api/v1/auth/pharmacy/login').send({ email: 'sanjeevani.vijaynagar@example.com', password: pw });
     const res = await request()
       .post('/api/v1/orders/quote')
       .set(bearer(ph.body.data.token))
-      .send({ pincode: '411038', items: [item('dolo-650-tablet')] });
+      .send({ pincode: '452010', items: [item('dolo-650-tablet')] });
     assert.equal(res.status, 403);
     assert.equal((await request().post('/api/v1/orders/quote').send({})).status, 401);
   });
