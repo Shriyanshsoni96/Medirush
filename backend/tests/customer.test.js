@@ -21,10 +21,10 @@ const address = (over = {}) => ({
   label: 'Home',
   fullName: 'Test Person',
   phone: '9876543210',
-  line1: '12 Karve Road',
-  city: 'Pune',
-  state: 'Maharashtra',
-  pincode: '411038',
+  line1: '12 Vijay Nagar Main Road',
+  city: 'Indore',
+  state: 'Madhya Pradesh',
+  pincode: '452010',
   ...over,
 });
 
@@ -131,7 +131,7 @@ describe('profile', () => {
 describe('frequently ordered', () => {
   test("ranks a customer's delivered items by how often they were ordered", async () => {
     const login = await request().post(api('/auth/customer/login')).send({ email: 'aarav.mehta@example.com', password: pw });
-    const res = await request().get(api('/customers/me/frequent?pincode=411038')).set(bearer(login.body.data.token));
+    const res = await request().get(api('/customers/me/frequent?pincode=452010')).set(bearer(login.body.data.token));
     assert.equal(res.status, 200);
     assert.equal(res.body.data[0].medicine.slug, 'dolo-650-tablet');
     assert.equal(res.body.data[0].timesOrdered, 2);

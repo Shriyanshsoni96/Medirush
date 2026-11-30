@@ -39,14 +39,14 @@ describe('seed data', () => {
     const pw = seedResult.password;
     const login = (app, email) => request().post(`/api/v1/auth/${app}/login`).send({ email, password: pw });
     assert.equal((await login('customer', 'aarav.mehta@example.com')).status, 200);
-    assert.equal((await login('pharmacy', 'sanjeevani.kothrud@example.com')).status, 200);
+    assert.equal((await login('pharmacy', 'sanjeevani.vijaynagar@example.com')).status, 200);
     assert.equal((await login('rider', 'rahul.shinde@example.com')).status, 200);
     assert.equal((await login('admin', 'admin@example.com')).status, 200);
   });
 
   test('seeded pending pharmacy and suspended rider are blocked from operations', async () => {
     const pw = seedResult.password;
-    const ph = await request().post('/api/v1/auth/pharmacy/login').send({ email: 'baner.healthpoint@example.com', password: pw });
+    const ph = await request().post('/api/v1/auth/pharmacy/login').send({ email: 'nipania.healthpoint@example.com', password: pw });
     const r1 = await request()
       .patch('/api/v1/pharmacy/me/availability')
       .set('Authorization', `Bearer ${ph.body.data.token}`)

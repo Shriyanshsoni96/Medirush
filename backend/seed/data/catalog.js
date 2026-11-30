@@ -95,6 +95,29 @@ const slugify = (s) =>
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/(^-|-$)/g, '');
 
+/**
+ * Generic pack illustrations (no brand artwork), served by the customer app from
+ * customer-app/public/images/medicines/. Keep in sync with FORM_IMAGE in its catalog components.
+ */
+export const FORM_IMAGE = {
+  TABLET: 'tablet',
+  CAPSULE: 'capsule',
+  SYRUP: 'bottle',
+  SUSPENSION: 'bottle',
+  LIQUID: 'bottle',
+  DROPS: 'bottle',
+  SPRAY: 'spray',
+  GEL: 'tube',
+  CREAM: 'tube',
+  OINTMENT: 'jar',
+  POWDER: 'powder',
+  SACHET: 'powder',
+  LOZENGE: 'lozenge',
+  BANDAGE: 'bandage',
+  DEVICE: 'device',
+  OTHER: 'box',
+};
+
 export const medicines = rows.map(
   ([category, name, genericName, manufacturer, form, packSize, mrp, sellingPrice, gstRate, hsnCode, rx, tags, description]) => ({
     categorySlug: category,
@@ -111,6 +134,7 @@ export const medicines = rows.map(
     requiresPrescription: rx,
     tags,
     description,
+    images: [`/images/medicines/${FORM_IMAGE[form] ?? 'box'}.svg`],
   })
 );
 
@@ -118,6 +142,7 @@ export const medicines = rows.map(
 export const templates = [
   {
     slug: 'first-aid-essentials',
+    image: '/images/collections/first-aid-essentials.svg',
     name: 'First Aid Essentials',
     description: 'Stock a home first-aid kit in one tap.',
     sortOrder: 1,
@@ -133,6 +158,7 @@ export const templates = [
   },
   {
     slug: 'personal-care-essentials',
+    image: '/images/collections/personal-care-essentials.svg',
     name: 'Personal Care Essentials',
     description: 'Everyday hygiene and self-care staples.',
     sortOrder: 2,
@@ -147,6 +173,7 @@ export const templates = [
   },
   {
     slug: 'daily-healthcare-essentials',
+    image: '/images/collections/daily-healthcare-essentials.svg',
     name: 'Daily Healthcare Essentials',
     description: 'Commonly kept household health products.',
     sortOrder: 3,

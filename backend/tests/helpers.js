@@ -53,7 +53,7 @@ export const samplePharmacy = (n = 1) => ({
     name: `Test Pharmacy ${n}`,
     licenseNumber: `MH-TEST-${1000 + n}`,
     phone: `97100000${String(n).padStart(2, '0')}`,
-    address: { line1: '1 Test Road', city: 'Pune', state: 'Maharashtra', pincode: '411038' },
+    address: { line1: '1 Test Road', city: 'Indore', state: 'Madhya Pradesh', pincode: '452010' },
   },
 });
 
@@ -62,7 +62,7 @@ export const sampleRider = (n = 1) => ({
   email: `rider${n}@example.com`,
   phone: `96000000${String(n).padStart(2, '0')}`,
   password: 'Passw0rdTest',
-  rider: { vehicleType: 'SCOOTER', vehicleNumber: 'MH12XY0001', servicePincodes: ['411038'] },
+  rider: { vehicleType: 'SCOOTER', vehicleNumber: 'MP09XY0001', servicePincodes: ['452010'] },
 });
 
 /** Creates an admin directly in the DB (there is no public admin registration) and logs in. */

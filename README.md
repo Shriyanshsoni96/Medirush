@@ -35,7 +35,7 @@ a MongoDB transaction, so races (double accepts, accept vs. cancel, two riders) 
 Requirements: Node 20+ (tested on 22). No MongoDB install needed for development.
 
 ```bash
-# 1. API with an in-memory MongoDB replica set, freshly seeded with Pune demo data
+# 1. API with an in-memory MongoDB replica set, freshly seeded with Indore demo data
 cd backend && npm install && npm run dev:memory
 
 # 2. Each app in its own terminal
@@ -49,10 +49,10 @@ The in-memory database — and that password — reset every time the API restar
 
 | App | Try with | Notes |
 |---|---|---|
-| Customer | aarav.mehta@example.com | Home pincode 411038 |
-| Pharmacy | sanjeevani.kothrud@example.com | Approved, online, full stock |
-| Pharmacy | baner.healthpoint@example.com | **Pending** → shows the approval screen |
-| Rider | rahul.shinde@example.com | Approved, online, covers 411038/411004/411001 |
+| Customer | aarav.mehta@example.com | Home pincode 452010 |
+| Pharmacy | sanjeevani.vijaynagar@example.com | Approved, online, full stock |
+| Pharmacy | nipania.healthpoint@example.com | **Pending** → shows the approval screen |
+| Rider | rahul.shinde@example.com | Approved, online, covers 452010/452001/452003 |
 | Rider | vikas.pawar@example.com | **Suspended** |
 | Admin (Postman) | admin@example.com | Approvals, interventions, catalog |
 

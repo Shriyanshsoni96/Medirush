@@ -32,7 +32,7 @@ export function PincodeInput({ value, onChange, error, label = 'Service pincodes
           inputMode="numeric"
           maxLength={6}
           value={draft}
-          placeholder={value.length ? 'Add another' : 'e.g. 411038'}
+          placeholder={value.length ? 'Add another' : 'e.g. 452010'}
           onChange={(e) => setDraft(e.target.value.replace(/\D/g, ''))}
           onKeyDown={(e) => {
             if (e.key === 'Enter' || e.key === ',') {

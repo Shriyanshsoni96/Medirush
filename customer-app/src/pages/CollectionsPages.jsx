@@ -50,6 +50,16 @@ export function CollectionDetailPage() {
 
   return (
     <div className="container-page py-8">
+      {t.image && (
+        <img
+          src={t.image}
+          alt=""
+          onError={(e) => {
+            e.currentTarget.style.display = 'none';
+          }}
+          className="mb-6 h-40 w-full rounded-2xl object-cover sm:h-56"
+        />
+      )}
       <PageHeader
         title={t.name}
         subtitle={t.description}

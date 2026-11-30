@@ -20,8 +20,8 @@ before(async () => {
     tokens[key] = res.body.data.token;
   };
   await login('customer', 'customer', 'aarav.mehta@example.com');
-  await login('pharmacy', 'pharmacy', 'sanjeevani.kothrud@example.com');
-  await login('pendingPharmacy', 'pharmacy', 'baner.healthpoint@example.com');
+  await login('pharmacy', 'pharmacy', 'sanjeevani.vijaynagar@example.com');
+  await login('pendingPharmacy', 'pharmacy', 'nipania.healthpoint@example.com');
   await login('rider', 'rider', 'rahul.shinde@example.com');
   await login('suspendedRider', 'rider', 'vikas.pawar@example.com');
   await login('admin', 'admin', 'admin@example.com');

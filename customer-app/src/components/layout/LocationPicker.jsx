@@ -65,7 +65,7 @@ export function LocationPicker({ open, onClose }) {
             label="Pincode"
             inputMode="numeric"
             maxLength={6}
-            placeholder="e.g. 411038"
+            placeholder="e.g. 452010"
             value={pin}
             onChange={(e) => {
               setPin(e.target.value.replace(/\D/g, ''));

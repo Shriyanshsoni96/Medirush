@@ -79,10 +79,10 @@ describe('pharmacy approval gate', () => {
     const res = await request()
       .patch('/api/v1/pharmacy/me')
       .set(ph)
-      .send({ phone: '9123456789', servicePincodes: ['411038', '411004', '411004'], name: 'Hacked Name' });
+      .send({ phone: '9123456789', servicePincodes: ['452010', '452001', '452001'], name: 'Hacked Name' });
     assert.equal(res.status, 200, 'pending pharmacies may fix their details');
     assert.equal(res.body.data.phone, '9123456789');
-    assert.deepEqual(res.body.data.servicePincodes, ['411038', '411004'], 'deduplicated');
+    assert.deepEqual(res.body.data.servicePincodes, ['452010', '452001'], 'deduplicated');
     assert.equal(res.body.data.name, 'Test Pharmacy 1', 'name is not editable');
     assert.equal((await request().patch('/api/v1/pharmacy/me').set(ph).send({ servicePincodes: ['12'] })).status, 422);
     assert.equal((await request().patch('/api/v1/pharmacy/me').set(ph).send({})).status, 422);

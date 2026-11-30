@@ -1,6 +1,6 @@
 /**
  * Shared fixture for order tests: seeded DB + logged-in actors.
- * Aarav's home (411038) is served by two online pharmacies: Sanjeevani and Deccan.
+ * Aarav's home (452010) is served by two online pharmacies: Sanjeevani and Rajwada.
  * Tests never assume which one is offered first (ranking depends on load) — they ask
  * `holder(orderId)` who currently holds the offer.
  */
@@ -17,13 +17,13 @@ export async function setupOrderWorld() {
 
   const aarav = await login('customer', 'aarav.mehta@example.com');
   const rohan = await login('customer', 'rohan.joshi@example.com');
-  const sanjeevani = await login('pharmacy', 'sanjeevani.kothrud@example.com');
-  const deccan = await login('pharmacy', 'deccan.wellness@example.com');
+  const sanjeevani = await login('pharmacy', 'sanjeevani.vijaynagar@example.com');
+  const rajwada = await login('pharmacy', 'rajwada.wellness@example.com');
   const rider = await login('rider', 'rahul.shinde@example.com');
 
   const pharmacies = {
     [sanjeevani.pharmacy.id]: { name: 'sanjeevani', h: bearer(sanjeevani.token), id: sanjeevani.pharmacy.id },
-    [deccan.pharmacy.id]: { name: 'deccan', h: bearer(deccan.token), id: deccan.pharmacy.id },
+    [rajwada.pharmacy.id]: { name: 'rajwada', h: bearer(rajwada.token), id: rajwada.pharmacy.id },
   };
 
   const med = {};
@@ -43,7 +43,7 @@ export async function setupOrderWorld() {
     riderH: bearer(rider.token),
     pharmacies,
     sanjeevani: pharmacies[sanjeevani.pharmacy.id],
-    deccan: pharmacies[deccan.pharmacy.id],
+    rajwada: pharmacies[rajwada.pharmacy.id],
 
     item: (slug, quantity = 1) => ({ medicineId: med[slug], quantity }),
 

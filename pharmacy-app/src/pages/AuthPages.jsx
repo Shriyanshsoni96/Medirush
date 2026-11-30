@@ -91,7 +91,7 @@ export function RegisterPage() {
   const navigate = useNavigate();
   const [owner, setOwner] = useState({ name: '', email: '', phone: '', password: '' });
   const [store, setStore] = useState({ name: '', licenseNumber: '', gstin: '', phone: '' });
-  const [address, setAddress] = useState({ line1: '', line2: '', landmark: '', city: 'Pune', state: 'Maharashtra', pincode: '' });
+  const [address, setAddress] = useState({ line1: '', line2: '', landmark: '', city: 'Indore', state: 'Madhya Pradesh', pincode: '' });
   const [pincodes, setPincodes] = useState([]);
   const [errors, setErrors] = useState({});
   const [error, setError] = useState('');
