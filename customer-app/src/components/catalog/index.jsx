@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Bandage,
@@ -20,7 +21,7 @@ import { useToast } from '../../context/ToastContext.jsx';
 import { Badge, Button, Price, QuantityStepper, Skeleton } from '../ui/index.jsx';
 import { formatINR } from '../../utils/format.js';
 
-/* Visual identity per category: soft tint + icon (no product photos in v1). */
+/* Visual identity per category: soft tint behind the pack illustration (icon fallback). */
 export const CATEGORY_STYLE = {
   'pain-relief': { icon: Pill, tint: 'bg-rose-50 text-rose-600' },
   'cold-and-cough': { icon: Thermometer, tint: 'bg-sky-50 text-sky-600' },
@@ -31,12 +32,47 @@ export const CATEGORY_STYLE = {
 };
 const FORM_ICON = { SYRUP: FlaskConical, SUSPENSION: FlaskConical, LIQUID: Droplets, DROPS: Droplets, SPRAY: Wind, BANDAGE: Bandage };
 
+/* Generic pack illustrations in public/images/medicines (same mapping as backend/seed/data/catalog.js). */
+const FORM_IMAGE = {
+  TABLET: 'tablet',
+  CAPSULE: 'capsule',
+  SYRUP: 'bottle',
+  SUSPENSION: 'bottle',
+  LIQUID: 'bottle',
+  DROPS: 'bottle',
+  SPRAY: 'spray',
+  GEL: 'tube',
+  CREAM: 'tube',
+  OINTMENT: 'jar',
+  POWDER: 'powder',
+  SACHET: 'powder',
+  LOZENGE: 'lozenge',
+  BANDAGE: 'bandage',
+  DEVICE: 'device',
+  OTHER: 'box',
+};
+
+const medicineImage = (medicine) =>
+  medicine.images?.[0] ?? (medicine.form ? `/images/medicines/${FORM_IMAGE[medicine.form] ?? 'box'}.svg` : null);
+
 export function MedicineThumb({ medicine, className = 'h-32' }) {
   const style = CATEGORY_STYLE[medicine.category?.slug] ?? { icon: Pill, tint: 'bg-brand-50 text-brand-600' };
   const Icon = FORM_ICON[medicine.form] ?? style.icon;
+  const src = medicineImage(medicine);
+  const [failed, setFailed] = useState(false);
   return (
-    <div className={`flex items-center justify-center rounded-xl ${style.tint} ${className}`}>
-      <Icon className="size-10 opacity-80" strokeWidth={1.5} />
+    <div className={`flex items-center justify-center overflow-hidden rounded-xl ${style.tint} ${className}`}>
+      {src && !failed ? (
+        <img
+          src={src}
+          alt={medicine.name ?? ''}
+          loading="lazy"
+          onError={() => setFailed(true)}
+          className="h-4/5 w-4/5 object-contain"
+        />
+      ) : (
+        <Icon className="size-10 opacity-80" strokeWidth={1.5} />
+      )}
     </div>
   );
 }
@@ -151,6 +187,17 @@ export function TemplateCard({ template }) {
       to={`/collections/${template.slug}`}
       className="card group flex flex-col justify-between gap-4 bg-gradient-to-br from-white to-brand-50/60 p-5 transition hover:-translate-y-0.5 hover:shadow-lift"
     >
+      {template.image && (
+        <img
+          src={template.image}
+          alt=""
+          loading="lazy"
+          onError={(e) => {
+            e.currentTarget.style.display = 'none';
+          }}
+          className="-mx-5 -mt-5 aspect-[2/1] w-[calc(100%+2.5rem)] max-w-none rounded-t-2xl object-cover"
+        />
+      )}
       <div>
         <Badge tone="green">{template.itemCount} items</Badge>
         <h3 className="mt-3 text-lg font-bold text-ink-900">{template.name}</h3>
